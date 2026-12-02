@@ -9,9 +9,9 @@ import SpiceShelf from "@/components/SpiceShelf";
 import Podium from "@/components/Podium";
 import TypedQuote from "@/components/TypedQuote";
 import { getDictionary } from "@/lib/dictionaries";
+import { formatDayMonth } from "@/lib/format-date";
 import { categories } from "@/lib/filters";
 import { isLocale, localePath } from "@/lib/i18n";
-import type { Locale } from "@/lib/i18n";
 import DinnerRoulette from "@/components/DinnerRoulette";
 import { getFeatured, getLatest, getRecipes } from "@/lib/recipes";
 import styles from "./page.module.css";
@@ -28,15 +28,6 @@ const iftarAreas = [
     { left: 84, top: 70, width: 16, height: 8 },
   ],
 ];
-
-// "2026-10-28" -> "28 Oct" / "28. okt"
-function shortDate(iso: string, lang: Locale) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString(lang === "bs" ? "bs" : "en-GB", {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  });
-}
 
 export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -130,7 +121,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                 lang={lang}
                 recipe={recipe}
                 side={index % 2 === 0 ? "left" : "right"}
-                label={recipe.added ? `${t.home.latest.added} ${shortDate(recipe.added, lang)}` : undefined}
+                label={recipe.added ? `${t.home.latest.added} ${formatDayMonth(recipe.added, lang)}` : undefined}
                 fresh
               />
             ))}

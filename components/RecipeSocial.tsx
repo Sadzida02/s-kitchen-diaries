@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { notifyNewPost, notifyReplies } from "@/app/actions/notify";
 import { shrinkImage } from "@/lib/shrink-image";
 import { getDictionary } from "@/lib/dictionaries";
+import { formatDate } from "@/lib/format-date";
 import { localePath } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
 import CommentComposer from "./CommentComposer";
@@ -105,7 +106,7 @@ export default function RecipeSocial({ recipeId, slug, lang }: { recipeId: strin
   }, [load, supabase]);
 
   const loginHref = `${localePath(lang, "/login")}?next=${encodeURIComponent(localePath(lang, `/recipes/${slug}`))}`;
-  const when = (iso: string) => new Date(iso).toLocaleDateString(lang === "bs" ? "bs-BA" : "en-GB", { dateStyle: "medium" });
+  const when = (iso: string) => formatDate(iso, lang);
   const who = (person: Person) => person?.display_name || t.someone;
 
   // people who can be @mentioned: the ones we know on this recipe, except yourself

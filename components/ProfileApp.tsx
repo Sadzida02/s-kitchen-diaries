@@ -7,6 +7,7 @@ import type { User } from "@supabase/supabase-js";
 import { deleteAccount } from "@/app/actions/account";
 import { createClient } from "@/lib/supabase/client";
 import { getDictionary } from "@/lib/dictionaries";
+import { formatDate } from "@/lib/format-date";
 import { localePath } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
 import styles from "./ProfileApp.module.css";
@@ -38,7 +39,7 @@ export default function ProfileApp({ lang }: { lang: Locale }) {
   const titleOf = (recipe: Recipe) =>
     recipe ? ((recipe.recipe_translations.find((n) => n.lang === lang) ?? recipe.recipe_translations[0])?.title ?? recipe.slug) : "";
   const href = (recipe: Recipe) => localePath(lang, `/recipes/${recipe?.slug ?? ""}`);
-  const when = (iso: string) => new Date(iso).toLocaleDateString(lang === "bs" ? "bs-BA" : "en-GB", { dateStyle: "medium" });
+  const when = (iso: string) => formatDate(iso, lang);
 
   const load = useCallback(
     async (id: string) => {
