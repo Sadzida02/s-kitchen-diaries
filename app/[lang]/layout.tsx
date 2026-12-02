@@ -37,6 +37,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     description: t.site.description,
     // tells Google which address is the real one for each page (the www address, never the old vercel.app one)
     alternates: { canonical: "./" },
+    // the short name under the icon on an iPhone home screen
+    appleWebApp: { title: "Sweet & Salty" },
   };
 }
 
