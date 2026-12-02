@@ -74,3 +74,16 @@
     transition: none;
   }
 }
+
+/* narrow screens: a narrower pile that fans out less, so the photos underneath stay on the screen */
+@media (max-width: 899px) {
+  .deck {
+    width: calc(100% - 56px);
+    margin: 0 auto;
+  }
+
+  .card {
+    transform: translate(calc(var(--depth) * 10px), calc(var(--depth) * -6px))
+      rotate(calc(var(--depth) * 2.5deg)) scale(calc(1 - var(--depth) * 0.05));
+  }
+}

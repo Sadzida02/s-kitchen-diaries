@@ -142,11 +142,6 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
       <section id="roulette" className="section">
         <div className="container">
-          <div className="section-head">
-            <p className="kicker">{t.home.roulette.kicker}</p>
-            <h2>{t.home.roulette.title}</h2>
-            <p>{t.home.roulette.text}</p>
-          </div>
           <DinnerRoulette
             lang={lang}
             recipes={everything.map((recipe) => ({ slug: recipe.slug, title: recipe.title, image: recipe.image, category: recipe.category }))}

@@ -182,8 +182,10 @@ export const bs: Dictionary = {
     },
     roulette: {
       kicker: "Ne možeš se odlučiti?",
-      title: "Izmiksaj večeru",
-      text: "Upali mikser i neka kuhinja odluči umjesto tebe.",
+      title: "Pronađi ideju",
+      text: "Pritisni dugme na mikseru i neka kuhinja odluči umjesto tebe.",
+      button: "Miks",
+      hint: "Pritisni dugme Miks na mikseru",
       spin: "Promiješaj",
       spinning: "Miksam…",
       again: "Promiješaj ponovo",

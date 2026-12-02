@@ -180,8 +180,10 @@ export const en = {
     },
     roulette: {
       kicker: "Cannot decide?",
-      title: "Mix up dinner",
-      text: "Switch on the mixer and let the kitchen choose for you.",
+      title: "Mix up your idea",
+      text: "Press the button on the mixer and let the kitchen choose for you.",
+      button: "Mix",
+      hint: "Press the Mix button on the mixer",
       spin: "Mix it up",
       spinning: "Mixing…",
       again: "Mix again",

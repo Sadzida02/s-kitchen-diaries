@@ -55,7 +55,7 @@ export default function RecipeSocial({ recipeId, slug, lang }: { recipeId: strin
         .order("created_at", { ascending: false }),
       supabase
         .from("recreations")
-        .select("id, image_path, caption, created_at, user_id, profiles(display_name, avatar_url)")
+        .select("id, image_path, caption, created_at, user_id, profiles!recreations_user_id_fkey(display_name, avatar_url)")
         .eq("recipe_id", recipeId)
         .order("created_at", { ascending: false }),
       supabase.from("likes").select("user_id, profiles(display_name)").eq("recipe_id", recipeId),

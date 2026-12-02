@@ -22,7 +22,7 @@ export default function Moderation({ supabase }: { supabase: SupabaseClient }) {
         .limit(50),
       supabase
         .from("recreations")
-        .select("id, image_path, caption, created_at, profiles(display_name), recipes(slug)")
+        .select("id, image_path, caption, created_at, profiles!recreations_user_id_fkey(display_name), recipes(slug)")
         .order("created_at", { ascending: false })
         .limit(50),
     ]);

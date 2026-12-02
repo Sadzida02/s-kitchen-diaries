@@ -28,7 +28,17 @@ export async function notifyNewPost(kind: "comment" | "recreation", id: string, 
   if (!auth.user) return;
 
   const table = kind === "comment" ? "comments" : "recreations";
-  const { data: row } = await c.admin.from(table).select("*, profiles(display_name), recipes(slug)").eq("id", id).maybeSingle();
+  // for photos the author is named explicitly: photo likes are a second link between photos and profiles
+  const author = kind === "comment" ? "profiles(display_name)" : "profiles!recreations_user_id_fkey(display_name)";
+  const { data } = await c.admin.from(table).select(`*, ${author}, recipes(slug)`).eq("id", id).maybeSingle();
+  const row = data as unknown as {
+    user_id: string;
+    notified: boolean;
+    created_at: string;
+    body?: string;
+    profiles: { display_name: string } | null;
+    recipes: { slug: string } | null;
+  } | null;
   if (!row || row.user_id !== auth.user.id || row.notified || !fresh(row.created_at)) return;
 
   // mark it first, so two quick calls cannot send two emails

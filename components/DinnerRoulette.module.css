@@ -1,11 +1,38 @@
-.wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 22px;
+/* phones: heading, choices, mixer, answer, one under the other.
+   wide screens: the mixer on the left; heading, choices and answer on the right, the whole group centred */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "filters"
+    "mixer"
+    "card";
+  justify-items: center;
+  gap: 20px;
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: min(56%, 690px) min(40%, 420px);
+    grid-template-areas:
+      "mixer head"
+      "mixer filters"
+      "mixer card";
+    justify-content: center;
+    align-content: center;
+    column-gap: 48px;
+    row-gap: 18px;
+  }
+}
+
+.layout .intro {
+  grid-area: head;
+  margin: 0;
 }
 
 .filters {
+  grid-area: filters;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -36,32 +63,38 @@
   cursor: default;
 }
 
-.machine {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  width: min(100%, 780px);
-  padding: 24px;
-  border-radius: 36px;
-  background: var(--white);
-  box-shadow: 0 12px 30px rgba(125, 85, 176, 0.16), inset 0 0 0 3px var(--gold-light);
-}
-
-@media (min-width: 700px) {
-  .machine {
-    flex-direction: row;
-    gap: 30px;
-    padding: 26px 40px 26px 30px;
-  }
-}
-
 /* ---- the stand mixer ---- */
 .stage {
+  grid-area: mixer;
+  width: min(100%, 420px);
+}
+
+/* the drawing and its button; lets the writing on the button grow and shrink with the mixer */
+.art {
   position: relative;
-  flex: none;
-  width: 260px;
-  height: 260px;
+  width: 100%;
+  aspect-ratio: 260 / 238;
+  container-type: inline-size;
+}
+
+/* wide screens: the mixer is exactly as tall as the column beside it, from the top of the heading
+   down to the bottom of the answer box (it does not make the rows taller itself) */
+@media (min-width: 900px) {
+  .stage {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    align-self: stretch;
+    width: 100%;
+    height: 0;
+    min-height: 100%;
+    container-type: size;
+  }
+
+  .art {
+    flex: none;
+    width: min(100cqw, calc(100cqh * 260 / 238));
+  }
 }
 
 .mixer {
@@ -69,86 +102,149 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  stroke: var(--purple-deep);
-  stroke-width: 4;
+  filter: drop-shadow(0 8px 6px rgba(61, 44, 30, 0.18));
+}
+
+/* thin, soft outlines, the same weight however large the mixer is drawn */
+.line,
+.glass,
+.rim,
+.shaft line,
+.loop {
+  vector-effect: non-scaling-stroke;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 
-.base {
-  fill: var(--purple-deep);
+.line {
+  stroke: rgba(84, 49, 127, 0.5);
+  stroke-width: 1.6px;
 }
 
-.column,
-.headShape {
-  fill: var(--purple);
+.glass {
+  fill: rgba(238, 244, 244, 0.28);
+  stroke: rgba(143, 163, 168, 0.75);
+  stroke-width: 1.6px;
 }
 
-.bowl {
-  fill: var(--lavender);
+.rim {
+  fill: none;
+  stroke: rgba(143, 163, 168, 0.8);
+  stroke-width: 2px;
 }
 
-.inside {
-  fill: #3a2358;
+.shine {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.grain {
+  stroke: rgba(61, 44, 30, 0.14);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+}
+
+.label {
+  fill: #3d2c1e;
+  font-family: "Playfair Display Variable", Georgia, serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
 .batter {
-  fill: var(--gold);
-  stroke: none;
+  fill: #e2b36a;
 }
 
 .swirl {
   fill: none;
-  stroke: var(--gold-light);
-  stroke-width: 4;
+  stroke: #f3d7a4;
+  stroke-width: 3;
   stroke-dasharray: 26 46;
-}
-
-.shine,
-.rimLight {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.55);
-  stroke-width: 4;
-}
-
-.nozzle {
-  fill: var(--purple-deep);
-}
-
-.knob {
-  fill: var(--gold);
-}
-
-.knobDot {
-  fill: var(--purple-deep);
-  stroke: none;
+  stroke-linecap: round;
 }
 
 .shaft line {
-  stroke-width: 5;
+  stroke: #8b9aa0;
+  stroke-width: 4px;
 }
 
 .loop {
   fill: none;
-  stroke: var(--white);
-  stroke-width: 3.4;
+  stroke: #8b9aa0;
+  stroke-width: 1.8px;
   /* the whisk loops flatten and flip, which looks like turning */
   transform-box: fill-box;
   transform-origin: center;
 }
 
 .drop {
-  fill: var(--gold);
-  stroke: none;
+  fill: #e2b36a;
   opacity: 0;
 }
 
+/* ---- the button on the head of the mixer ---- */
+.power {
+  position: absolute;
+  /* centred on the head: (112, 66) in the drawing */
+  left: 34.6%;
+  top: 8.4%;
+  width: 17%;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fbf6ea 0 56%, transparent 57%), linear-gradient(#d49a60, #a86a36);
+  color: var(--purple-deep);
+  font-family: var(--font-heading);
+  font-size: 5.4cqw;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 10px rgba(61, 44, 30, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+/* a ring that pulses, so people see it is a button */
+.power::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  animation: invite 1.8s ease-out infinite;
+}
+
+.power:hover:not(:disabled) {
+  transform: scale(1.06);
+}
+
+.power:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.power:focus-visible {
+  outline: 4px solid var(--purple);
+  outline-offset: 8px;
+}
+
+.power:disabled {
+  cursor: default;
+}
+
+.power:disabled::after {
+  display: none;
+}
+
 /* ---- while it mixes ---- */
-.running .stage {
+.running .mixer {
   animation: shudder 0.16s linear infinite;
 }
 
-.running .head {
+.running .head,
+.running .power {
   animation: buzz 0.09s linear infinite;
 }
 
@@ -180,57 +276,77 @@
   animation-delay: 0.45s;
 }
 
-/* ---- the dish pops out of the bowl ---- */
+/* ---- the answer, in a note like the one under the spice shelf ----
+   it never changes size: the photo has a fixed shape and the name row a fixed height */
+.card {
+  grid-area: card;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(100%, 440px);
+  padding: 18px;
+  border: 2px solid var(--gold-light);
+  border-radius: 28px;
+  background: #fffaf0;
+  box-shadow: 0 10px 24px rgba(61, 44, 30, 0.12);
+}
+
 .dish {
-  position: absolute;
-  left: 50%;
-  top: 31%;
-  width: 124px;
-  height: 124px;
-  margin-left: 4px;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: 50%;
+  border-radius: 20px;
   background: var(--lavender);
-  box-shadow: 0 0 0 5px var(--white), 0 0 0 8px var(--gold), 0 10px 22px rgba(61, 44, 30, 0.3);
-  animation: popOut 0.8s cubic-bezier(0.3, 1.45, 0.5, 1) both;
 }
 
 .image {
   object-fit: cover;
 }
 
-.side {
+.landed .image {
+  animation: popIn 0.6s cubic-bezier(0.3, 1.45, 0.5, 1) both;
+}
+
+.waiting {
+  position: absolute;
+  inset: 0;
   display: flex;
-  flex: 1;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  min-width: 0;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  color: var(--purple-deep);
   text-align: center;
 }
 
-@media (min-width: 700px) {
-  .side {
-    align-items: flex-start;
-    text-align: left;
-  }
+.question {
+  font-family: var(--font-bubble);
+  font-size: 3rem;
+  line-height: 1;
 }
 
-.window {
+.nameRow {
   display: flex;
   align-items: center;
-  width: 100%;
-  min-height: 4.6rem;
-  overflow: hidden;
+  justify-content: center;
+  gap: 12px;
+  height: 3.6rem;
 }
 
 .title {
-  display: block;
-  width: 100%;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-width: 0;
   font-family: var(--font-bubble);
-  font-size: clamp(1.6rem, 4.4vw, 2.3rem);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
   line-height: 1.15;
   color: var(--purple-deep);
+  text-align: center;
 }
 
 .landed .title {
@@ -241,42 +357,34 @@
   animation: flip 0.12s ease-out;
 }
 
-.spin,
-.cook {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 28px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--purple);
+/* the round arrow beside the name: go and cook it */
+.go {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gold);
   color: var(--white);
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
-  text-decoration: none;
-  box-shadow: 0 4px 12px rgba(125, 85, 176, 0.3);
-  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(61, 44, 30, 0.25);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.spin:hover:not(:disabled),
-.cook:hover {
-  background: var(--purple-deep);
-  transform: translateY(-2px);
-}
-
-.spin:disabled {
-  opacity: 0.7;
-  cursor: default;
-}
-
-.cook {
-  background: var(--gold);
-  color: var(--white);
-}
-
-.cook:hover {
+.go:hover {
   background: var(--brown);
+  transform: translateX(3px);
+}
+
+@keyframes invite {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
 }
 
 @keyframes flip {
@@ -295,13 +403,13 @@
     transform: translate(0, 0);
   }
   25% {
-    transform: translate(1.2px, -0.8px);
+    transform: translate(1.4px, -1px);
   }
   50% {
-    transform: translate(-1px, 1px);
+    transform: translate(-1.2px, 1.2px);
   }
   75% {
-    transform: translate(0.8px, 0.8px);
+    transform: translate(1px, 1px);
   }
   100% {
     transform: translate(0, 0);
@@ -344,14 +452,14 @@
     opacity: 1;
   }
   100% {
-    transform: translate(8px, -42px) scale(1.1);
+    transform: translate(8px, -38px) scale(1.1);
     opacity: 0;
   }
 }
 
-@keyframes popOut {
+@keyframes popIn {
   from {
-    transform: translateY(46px) scale(0.2) rotate(-40deg);
+    transform: scale(0.5) rotate(-8deg);
     opacity: 0;
   }
   to {
@@ -370,20 +478,22 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .running .stage,
+  .power::after,
+  .running .mixer,
   .running .head,
+  .running .power,
   .running .loopA,
   .running .loopB,
   .running .loopC,
   .running .swirl,
   .running .drop,
-  .dish,
+  .landed .image,
   .landed .title,
   .flip {
     animation: none;
   }
 
-  .dish {
-    opacity: 1;
+  .power::after {
+    display: none;
   }
 }

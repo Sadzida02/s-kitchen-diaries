@@ -258,3 +258,9 @@ html[data-motion] .section-head[data-revealed] {
     transition: none;
   }
 }
+
+/* nothing sticks out of the page sideways: tipping spice jars and full-width strips are cut at the screen edge.
+   "clip" (not "hidden") keeps sticky elements working. */
+main {
+  overflow-x: clip;
+}
