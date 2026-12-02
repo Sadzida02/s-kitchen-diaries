@@ -180,6 +180,16 @@ export const bs: Dictionary = {
       added: "Dodano",
       new: "Novo",
     },
+    roulette: {
+      kicker: "Ne možeš se odlučiti?",
+      title: "Izmiksaj večeru",
+      text: "Upali mikser i neka kuhinja odluči umjesto tebe.",
+      spin: "Promiješaj",
+      spinning: "Miksam…",
+      again: "Promiješaj ponovo",
+      cook: "Skuhaj ovo",
+      any: "Sve",
+    },
     shared: { kicker: "Hrana je ukusnija zajedno", title: "Zajednički obroci" },
     dish: {
       kicker: "Bilo da se okupljamo ili sam samo ja",

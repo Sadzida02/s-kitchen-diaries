@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { burstHearts } from "@/lib/effects";
 import { toggleLike, useLikes } from "@/lib/likes";
 import { getDictionary } from "@/lib/dictionaries";
 import { localePath } from "@/lib/i18n";
@@ -34,9 +35,11 @@ export function LikeHeart({ recipeId, lang }: { recipeId: string; lang: Locale }
       aria-pressed={liked}
       aria-label={liked ? t.liked : t.like}
       title={likes.userId ? (liked ? t.liked : t.like) : t.loginToLike}
-      onClick={() => {
-        if (likes.userId) void toggleLike(recipeId);
-        else router.push(`${localePath(lang, "/login")}?next=${encodeURIComponent(pathname)}`);
+      onClick={(event) => {
+        if (likes.userId) {
+          if (!liked) burstHearts(event.currentTarget);
+          void toggleLike(recipeId);
+        } else router.push(`${localePath(lang, "/login")}?next=${encodeURIComponent(pathname)}`);
       }}
     >
       <Heart filled={liked} />
@@ -65,9 +68,11 @@ export function RecipeLike({ recipeId, lang }: { recipeId: string; lang: Locale 
         aria-pressed={liked}
         aria-label={label}
         title={label}
-        onClick={() => {
-          if (likes.userId) void toggleLike(recipeId);
-          else router.push(`${localePath(lang, "/login")}?next=${encodeURIComponent(pathname)}`);
+        onClick={(event) => {
+          if (likes.userId) {
+            if (!liked) burstHearts(event.currentTarget);
+            void toggleLike(recipeId);
+          } else router.push(`${localePath(lang, "/login")}?next=${encodeURIComponent(pathname)}`);
         }}
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">

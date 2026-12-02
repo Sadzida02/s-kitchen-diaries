@@ -178,6 +178,16 @@ export const en = {
       added: "Added",
       new: "New",
     },
+    roulette: {
+      kicker: "Cannot decide?",
+      title: "Mix up dinner",
+      text: "Switch on the mixer and let the kitchen choose for you.",
+      spin: "Mix it up",
+      spinning: "Mixing…",
+      again: "Mix again",
+      cook: "Cook this",
+      any: "Anything",
+    },
     shared: { kicker: "Food tastes better together", title: "Shared meals" },
     dish: {
       kicker: "Whether it is gathering or just me",
