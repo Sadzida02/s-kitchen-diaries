@@ -24,7 +24,7 @@ export default function SpoonCard({ lang, recipe, side, label, fresh }: SpoonCar
   const t = getDictionary(lang);
   const href = localePath(lang, `/recipes/${recipe.slug}`);
   return (
-    <article className={`${styles.item} ${side === "right" ? styles.right : ""}`}>
+    <article data-reveal="" className={`${styles.item} ${side === "right" ? styles.right : ""}`}>
       <Link href={href} className={styles.spoon} aria-label={recipe.title}>
         {/* the silhouette: an oval bowl, a narrow neck and a handle that widens to a round end */}
         <svg className={styles.shape} viewBox="0 0 660 220" aria-hidden="true">
