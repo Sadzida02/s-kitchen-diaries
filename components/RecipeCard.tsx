@@ -26,21 +26,7 @@ export default function RecipeCard({ lang, recipe, size = "regular", minimal = f
   const t = getDictionary(lang);
   const href = localePath(lang, `/recipes/${recipe.slug}`);
   return (
-    <article
-      data-reveal=""
-      onPointerMove={(event) => {
-        if (event.pointerType !== "mouse") return;
-        const box = event.currentTarget.getBoundingClientRect();
-        const x = (event.clientX - box.left) / box.width - 0.5;
-        const y = (event.clientY - box.top) / box.height - 0.5;
-        event.currentTarget.style.setProperty("--rx", `${(-y * 7).toFixed(2)}deg`);
-        event.currentTarget.style.setProperty("--ry", `${(x * 9).toFixed(2)}deg`);
-      }}
-      onPointerLeave={(event) => {
-        event.currentTarget.style.setProperty("--rx", "0deg");
-        event.currentTarget.style.setProperty("--ry", "0deg");
-      }}
-      className={`${styles.card} ${size === "champion" ? styles.champion : ""} ${minimal ? styles.minimal : ""} ${capsule ? styles.capsule : ""}`}>
+    <article className={`${styles.card} ${size === "champion" ? styles.champion : ""} ${minimal ? styles.minimal : ""} ${capsule ? styles.capsule : ""}`}>
       {!minimal && <LikeHeart recipeId={recipe.id} lang={lang} />}
       <Link href={href} className={`arch ${styles.media}`} aria-label={recipe.title}>
         <Image

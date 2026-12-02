@@ -12,8 +12,7 @@ import { getDictionary } from "@/lib/dictionaries";
 import { categories } from "@/lib/filters";
 import { isLocale, localePath } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
-import DinnerRoulette from "@/components/DinnerRoulette";
-import { getFeatured, getLatest, getRecipes } from "@/lib/recipes";
+import { getFeatured, getLatest } from "@/lib/recipes";
 import styles from "./page.module.css";
 
 // where each dish is on the photo (the names come from the dictionary, in the same order)
@@ -44,7 +43,6 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
   const t = getDictionary(lang);
   const to = (path: string) => localePath(lang, path);
   // only the dishes that have a recipe on the site are links (same order as the names)
-  const everything = await getRecipes(lang);
   const iftarSlugs = ["sultan-kebab", undefined, undefined, undefined];
   const iftarDishes = t.home.dish.dishes.map((name, index) => ({ name, slug: iftarSlugs[index], areas: iftarAreas[index] }));
 
@@ -137,20 +135,6 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
           </div>
           {/* a single line of kitchen tools, drawn in one stroke, 50px under the spoons */}
           <div className={styles.toolLine} aria-hidden="true" />
-        </div>
-      </section>
-
-      <section id="roulette" className="section">
-        <div className="container">
-          <div className="section-head">
-            <p className="kicker">{t.home.roulette.kicker}</p>
-            <h2>{t.home.roulette.title}</h2>
-            <p>{t.home.roulette.text}</p>
-          </div>
-          <DinnerRoulette
-            lang={lang}
-            recipes={everything.map((recipe) => ({ slug: recipe.slug, title: recipe.title, image: recipe.image, category: recipe.category }))}
-          />
         </div>
       </section>
 

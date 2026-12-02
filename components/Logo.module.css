@@ -124,32 +124,3 @@
 .large .name {
   font-size: 1.875rem;
 }
-
-/* the chef head wobbles when you point at the logo */
-.compact:hover .head {
-  animation: wobble 0.7s ease-in-out;
-}
-
-@keyframes wobble {
-  0% {
-    transform: rotate(0);
-  }
-  25% {
-    transform: rotate(-12deg) scale(1.08);
-  }
-  55% {
-    transform: rotate(9deg) scale(1.08);
-  }
-  80% {
-    transform: rotate(-4deg);
-  }
-  100% {
-    transform: rotate(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .compact:hover .head {
-    animation: none;
-  }
-}

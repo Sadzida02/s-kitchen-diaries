@@ -14,7 +14,6 @@ import "@fontsource-variable/playfair-display/index.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ClickSound from "@/components/ClickSound";
-import ScrollReveal from "@/components/ScrollReveal";
 import { SITE_URL } from "@/lib/site";
 import { getDictionary } from "@/lib/dictionaries";
 import { LOCALES, isLocale } from "@/lib/i18n";
@@ -59,7 +58,6 @@ export default async function RootLayout({
         <main id="main">{children}</main>
         <SiteFooter lang={lang} />
         <ClickSound />
-        <ScrollReveal />
         {/* Vercel Web Analytics: counts visits and visitors without cookies (only on the live site) */}
         <Analytics />
       </body>

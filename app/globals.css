@@ -233,28 +233,3 @@ img {
     --gutter: 36px;
   }
 }
-
-/* things glide in as they scroll into view (see components/ScrollReveal.tsx).
-   Only hidden while that script is running, and never for people who asked for less motion. */
-html[data-motion] [data-reveal],
-html[data-motion] .section-head {
-  opacity: 0;
-  translate: 0 30px;
-  transition: opacity 0.75s ease, translate 0.75s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.2s ease;
-  transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms;
-}
-
-html[data-motion] [data-reveal][data-revealed],
-html[data-motion] .section-head[data-revealed] {
-  opacity: 1;
-  translate: 0 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html[data-motion] [data-reveal],
-  html[data-motion] .section-head {
-    opacity: 1;
-    translate: none;
-    transition: none;
-  }
-}

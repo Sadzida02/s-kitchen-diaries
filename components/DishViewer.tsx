@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { getDictionary } from "@/lib/dictionaries";
@@ -60,14 +60,6 @@ export default function DishViewer({
   const [lens, setLens] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   const [listActive, setListActive] = useState<number | null>(null);
   const [open, setOpen] = useState(false);
-  // when nobody is pointing at anything, the spotlight walks through the dishes by itself
-  const [auto, setAuto] = useState(0);
-
-  useEffect(() => {
-    if (dishes.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setAuto((n) => (n + 1) % dishes.length), 2600);
-    return () => clearInterval(id);
-  }, [dishes.length]);
 
   const move = (event: React.PointerEvent<HTMLDivElement>) => {
     const rect = frame.current?.getBoundingClientRect();
@@ -93,7 +85,7 @@ export default function DishViewer({
         ),
       )
     : -1;
-  const active = overIndex >= 0 ? overIndex : (listActive ?? auto);
+  const active = overIndex >= 0 ? overIndex : listActive;
 
   return (
     <div
@@ -118,7 +110,7 @@ export default function DishViewer({
           <div className={styles.panelInner}>
             <ul>
               {dishes.map((dish, index) => (
-                <li key={dish.name} style={{ "--i": index } as React.CSSProperties}>
+                <li key={dish.name}>
                   <button
                     type="button"
                     className={active === index ? styles.on : ""}
@@ -162,19 +154,6 @@ export default function DishViewer({
           quality={90}
           className={styles.photo}
         />
-
-        {/* the dish in the spotlight gets a pulsing ring and its name */}
-        {!lens &&
-          dishes[active]?.areas.map((area, i) => (
-            <span
-              key={`${active}-${i}`}
-              className={styles.spot}
-              style={{ left: `${area.left}%`, top: `${area.top}%`, width: `${area.width}%`, height: `${area.height}%` }}
-              aria-hidden="true"
-            >
-              {i === 0 && <span className={styles.spotName}>{dishes[active].name}</span>}
-            </span>
-          ))}
 
         {lens && (
           <span

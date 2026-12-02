@@ -12,14 +12,7 @@
 }
 
 .card:hover {
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
-  box-shadow: 0 18px 30px rgba(125, 85, 176, 0.18);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card:hover {
-    transform: none;
-  }
+  transform: translateY(-4px);
 }
 
 .media {
