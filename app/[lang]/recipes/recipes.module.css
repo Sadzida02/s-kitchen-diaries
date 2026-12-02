@@ -20,7 +20,7 @@
   padding: 20px;
   border-radius: 36px;
   background: var(--gold);
-  box-shadow: 0 12px 28px rgba(61, 44, 30, 0.18);
+  box-shadow: var(--shadow-strong);
 }
 
 /* each group is its own white bubble, one under another */
@@ -29,9 +29,9 @@
   flex-direction: column;
   gap: 10px;
   padding: 16px 18px 18px;
-  border-radius: 28px;
+  border-radius: var(--radius-box);
   background: var(--white);
-  box-shadow: 0 6px 16px rgba(61, 44, 30, 0.16);
+  box-shadow: var(--shadow-soft);
 }
 
 .groupTitle {
@@ -104,7 +104,7 @@
   font-family: var(--font-heading);
   font-size: 1.3rem;
   background: var(--white);
-  box-shadow: 0 6px 16px rgba(61, 44, 30, 0.16);
+  box-shadow: var(--shadow-soft);
 }
 
 .sidebar > .chip:hover {
@@ -173,7 +173,7 @@
   padding: 6px 6px 6px 20px;
   border-radius: 999px;
   background: var(--white);
-  box-shadow: 0 8px 22px rgba(61, 44, 30, 0.12), inset 0 0 0 2px var(--gold-light);
+  box-shadow: var(--shadow-soft), inset 0 0 0 2px var(--gold-light);
 }
 
 .searchIcon {

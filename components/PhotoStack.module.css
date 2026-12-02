@@ -15,7 +15,7 @@
   inset: 0;
   overflow: hidden;
   border-radius: 999px;
-  box-shadow: 0 0 0 10px var(--white), 0 14px 30px rgba(61, 44, 30, 0.22);
+  box-shadow: 0 0 0 10px var(--white), var(--shadow-strong);
   z-index: calc(10 - var(--depth));
   opacity: 1;
   transform: translate(calc(var(--depth) * 26px), calc(var(--depth) * -8px))

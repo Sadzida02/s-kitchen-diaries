@@ -87,9 +87,9 @@
   width: 100%;
   border-collapse: collapse;
   background: var(--white);
-  border-radius: 20px;
+  border-radius: var(--radius-box);
   overflow: hidden;
-  box-shadow: 0 6px 18px rgba(61, 44, 30, 0.1);
+  box-shadow: var(--shadow-soft);
   font-size: 0.95rem;
 }
 
@@ -148,9 +148,9 @@
   gap: 14px;
   padding: 20px 24px;
   border: 0;
-  border-radius: 24px;
+  border-radius: var(--radius-box);
   background: var(--white);
-  box-shadow: 0 6px 18px rgba(61, 44, 30, 0.1), inset 0 0 0 2px var(--gold-light);
+  box-shadow: var(--shadow-soft), inset 0 0 0 2px var(--gold-light);
 }
 
 .fieldset legend {
@@ -179,7 +179,7 @@
 .fieldset textarea {
   padding: 9px 14px;
   border: 2px solid var(--lavender);
-  border-radius: 14px;
+  border-radius: var(--radius-small);
   background: var(--white);
   font: inherit;
   font-weight: 400;
@@ -239,7 +239,7 @@
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 14px;
+  border-radius: var(--radius-small);
 }
 
 .photos figcaption {
@@ -262,7 +262,7 @@
   display: grid !important;
   place-items: center;
   min-height: 150px;
-  border-radius: 14px;
+  border-radius: var(--radius-small);
   background: var(--purple);
   color: var(--white);
   font-family: var(--font-heading);
@@ -297,7 +297,7 @@
   align-items: flex-start;
   gap: 6px;
   padding: 14px 18px;
-  border-radius: 18px;
+  border-radius: var(--radius-small);
   background: var(--white);
   box-shadow: inset 0 0 0 2px var(--lavender);
 }
@@ -320,5 +320,5 @@
 
 .thumb {
   max-width: 220px;
-  border-radius: 14px;
+  border-radius: var(--radius-small);
 }

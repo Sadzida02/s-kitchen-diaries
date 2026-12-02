@@ -14,7 +14,7 @@ type Piece = {
 
 // A short burst of confetti over the whole screen, fired from both sides.
 // It draws on its own canvas and removes itself when it is done.
-export function fireConfetti(duration = 4200) {
+export function fireConfetti(duration = 2000, perSide = 50) {
   if (typeof window === "undefined") return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -56,8 +56,8 @@ export function fireConfetti(duration = 4200) {
       });
     }
   };
-  spawn(true, 90);
-  spawn(false, 90);
+  spawn(true, perSide);
+  spawn(false, perSide);
 
   const start = performance.now();
   let frame = 0;

@@ -65,7 +65,7 @@ export default function DishViewer({
 
   useEffect(() => {
     if (dishes.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setAuto((n) => (n + 1) % dishes.length), 2600);
+    const id = setInterval(() => setAuto((n) => (n + 1) % dishes.length), 3600);
     return () => clearInterval(id);
   }, [dishes.length]);
 

@@ -12,9 +12,9 @@
   gap: 32px;
   align-items: stretch;
   padding: 14px 24px 16px;
-  border-radius: 28px;
+  border-radius: var(--radius-box);
   background: var(--white);
-  box-shadow: 0 8px 22px rgba(61, 44, 30, 0.12), inset 0 0 0 2px var(--gold-light);
+  box-shadow: var(--shadow-soft), inset 0 0 0 2px var(--gold-light);
 }
 
 @media (min-width: 800px) {
@@ -56,7 +56,7 @@
 .form textarea {
   padding: 11px 16px;
   border: 2px solid var(--lavender);
-  border-radius: 18px;
+  border-radius: var(--radius-small);
   background: var(--white);
   font: inherit;
   resize: vertical;
@@ -104,7 +104,7 @@
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 18px;
+  border-radius: var(--radius-small);
 }
 
 .photos li {
@@ -123,7 +123,7 @@
 
 .comments li {
   padding: 14px 18px;
-  border-radius: 18px;
+  border-radius: var(--radius-small);
   background: var(--lavender-soft, #f4edfb);
 }
 
@@ -176,7 +176,7 @@
   width: 100%;
   aspect-ratio: 1;
   padding: 12px;
-  border-radius: 22px;
+  border-radius: var(--radius-box);
   background: var(--purple-deep);
   color: var(--white);
   font-family: var(--font-heading);
@@ -210,7 +210,7 @@
   aspect-ratio: auto;
   flex-direction: row;
   gap: 10px;
-  border-radius: 20px;
+  border-radius: var(--radius-box);
   font-size: 0.95rem;
   line-height: 1.2;
 }
@@ -331,7 +331,7 @@
 /* ---- a softer, friendlier look for the box ---- */
 .columns {
   background: linear-gradient(180deg, #ffffff 0%, #fcf9ff 100%);
-  box-shadow: 0 10px 26px rgba(125, 85, 176, 0.14), inset 0 0 0 2px var(--gold-light);
+  box-shadow: var(--shadow-soft), inset 0 0 0 2px var(--gold-light);
 }
 
 .block h2 {
@@ -358,7 +358,7 @@
 }
 
 .block .form textarea {
-  border-radius: 18px;
+  border-radius: var(--radius-small);
   background: #fff;
   box-shadow: inset 0 2px 4px rgba(125, 85, 176, 0.08);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -369,7 +369,7 @@
 }
 
 .button {
-  box-shadow: 0 4px 12px rgba(125, 85, 176, 0.3);
+  box-shadow: var(--shadow-button);
 }
 
 .comments li {
@@ -485,8 +485,8 @@
   display: block;
   max-width: 100%;
   max-height: 80vh;
-  border-radius: 18px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow-strong);
 }
 
 .lightbox figcaption {
@@ -630,9 +630,9 @@
   margin: 0 0 4px;
   padding: 6px;
   list-style: none;
-  border-radius: 16px;
+  border-radius: var(--radius-small);
   background: var(--white);
-  box-shadow: 0 10px 26px rgba(61, 44, 30, 0.25), inset 0 0 0 2px var(--lavender);
+  box-shadow: var(--shadow-soft), inset 0 0 0 2px var(--lavender);
 }
 
 .mentionList button {

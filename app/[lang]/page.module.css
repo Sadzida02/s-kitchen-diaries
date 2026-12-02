@@ -177,7 +177,7 @@
   font-family: var(--font-heading);
   font-size: 1.3125rem;
   font-weight: 500;
-  box-shadow: 0 10px 26px rgba(58, 32, 88, 0.16);
+  box-shadow: var(--shadow-soft);
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
@@ -260,14 +260,11 @@
   text-align: center;
 }
 
-.motto {
+/* the same handwritten line as above every other heading, in white on the brown */
+.quoteInner .motto {
   position: relative;
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  color: var(--gold-soft);
-  margin-bottom: 18px;
+  color: var(--white);
+  margin-bottom: 12px;
 }
 
 .quote {
@@ -329,7 +326,7 @@
   background: url("/images/doodles/tools-purple.webp") repeat-x left center;
   background-size: auto var(--h);
   opacity: 0.85;
-  animation: slideTools 40s linear infinite;
+  animation: slideTools 75s linear infinite;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
@@ -429,9 +426,9 @@
     gap: 14px;
     margin: -44px 0 0;
     padding: 24px 18px 26px;
-    border-radius: 32px;
+    border-radius: var(--radius-box);
     background: var(--white);
-    box-shadow: 0 14px 30px rgba(61, 44, 30, 0.18), inset 0 0 0 3px var(--gold-light);
+    box-shadow: var(--shadow-strong), inset 0 0 0 3px var(--gold-light);
     text-align: center;
   }
 
@@ -456,7 +453,7 @@
     align-items: center;
     gap: 6px;
     padding: 16px 8px;
-    border-radius: 24px;
+    border-radius: var(--radius-box);
     font-family: var(--font-bubble);
     font-size: 1.35rem;
     font-weight: 600;
@@ -544,4 +541,19 @@ section.latest {
 
 section.latest {
   padding-bottom: 50px;
+}
+
+/* the mixer comes first, then the spice shelf, on one tiled wall. The plain lilac gap above the tiles stays. */
+.mixerSpot {
+  margin-bottom: 190px;
+  scroll-margin-top: var(--nav-space);
+}
+
+section.spiceBand {
+  /* the tiles start 200px down: the mixer begins on them */
+  padding-top: 236px;
+}
+
+.spiceHead {
+  scroll-margin-top: var(--nav-space);
 }

@@ -170,7 +170,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   transform: rotate(-9deg);
-  box-shadow: 0 0 0 4px var(--white), 0 6px 14px rgba(84, 49, 127, 0.35);
+  box-shadow: 0 0 0 4px var(--white), var(--shadow-button);
 }
 
 @media (min-width: 700px) {
@@ -299,7 +299,7 @@
 /* ---- the spoons are never quite still: they stir slowly around their bowl ---- */
 .spoon {
   transform-origin: 18% 50%;
-  animation: stir 6.5s ease-in-out infinite;
+  animation: stir 9s ease-in-out infinite;
 }
 
 .right .spoon {
@@ -315,7 +315,7 @@
 
 /* the dish in the bowl sways and breathes, like something being stirred */
 .photo {
-  animation: bowlSway 8s ease-in-out infinite;
+  animation: bowlSway 12s ease-in-out infinite;
 }
 
 .right .photo {
@@ -329,20 +329,20 @@
 @keyframes stir {
   0%,
   100% {
-    rotate: -1.6deg;
+    rotate: -0.8deg;
   }
   50% {
-    rotate: 1.6deg;
+    rotate: 0.8deg;
   }
 }
 
 @keyframes bowlSway {
   0%,
   100% {
-    transform: scale(1.1) rotate(-5deg);
+    transform: scale(1.08) rotate(-2.5deg);
   }
   50% {
-    transform: scale(1.18) rotate(5deg);
+    transform: scale(1.12) rotate(2.5deg);
   }
 }
 

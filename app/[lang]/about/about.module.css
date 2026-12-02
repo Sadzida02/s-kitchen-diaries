@@ -37,7 +37,7 @@
   border-radius: 50%;
   background: var(--white);
   color: var(--brown);
-  box-shadow: 0 8px 20px rgba(61, 44, 30, 0.25);
+  box-shadow: var(--shadow-soft);
 }
 
 .band h2,
@@ -232,16 +232,16 @@
   align-items: center;
   gap: 16px;
   padding: 16px 20px;
-  border-radius: 20px;
+  border-radius: var(--radius-box);
   background: var(--white);
-  box-shadow: 0 6px 18px rgba(61, 44, 30, 0.08);
+  box-shadow: var(--shadow-soft);
   text-decoration: none;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .link:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 26px rgba(61, 44, 30, 0.16);
+  box-shadow: var(--shadow-soft);
 }
 
 .sourceText {

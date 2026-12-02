@@ -20,7 +20,7 @@
   border-radius: 50%;
   background: var(--white);
   color: var(--purple);
-  box-shadow: 0 0 0 6px var(--gold-light), 0 12px 24px rgba(61, 44, 30, 0.22);
+  box-shadow: 0 0 0 6px var(--gold-light), var(--shadow-soft);
 }
 
 .heart svg {
@@ -39,9 +39,10 @@
 
 .statement {
   font-family: var(--font-bubble);
-  font-weight: 600;
-  font-size: clamp(1.7rem, calc(4.2 * var(--vw)), 3.3rem);
-  line-height: 1.22;
+  font-weight: 700;
+  /* the same size as every other section title */
+  font-size: clamp(2.1rem, calc(4.2 * var(--vw)), 3rem);
+  line-height: 1.18;
   color: var(--ink);
   text-wrap: balance;
 }

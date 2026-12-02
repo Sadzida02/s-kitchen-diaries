@@ -3,23 +3,29 @@
 import { useEffect } from "react";
 
 // Makes things glide in as they scroll into view: section headings and every element marked data-reveal
-// (the recipe cards). Elements that are already on screen, or above it, just appear. Nothing is hidden for
-// people who asked for less motion, or when this script cannot run.
+// (the recipe cards). Only things that start below the screen are animated.
+//
+// It uses the browser's animation tool (element.animate) and never writes attributes or styles onto the
+// elements: React may still be taking over the page, and changed attributes would make it report an error.
 const SELECTOR = "[data-reveal], .section-head";
 
 export default function ScrollReveal() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const root = document.documentElement;
-    root.setAttribute("data-motion", "");
 
     const seen = new WeakSet<Element>();
+    const waiting = new Map<Element, Animation>();
     let batch = 0;
     let batchTimer: ReturnType<typeof setTimeout> | undefined;
 
     const show = (el: Element, delay: number) => {
-      (el as HTMLElement).style.setProperty("--reveal-delay", `${delay}ms`);
-      el.setAttribute("data-revealed", "");
+      const animation = waiting.get(el);
+      if (!animation) return;
+      waiting.delete(el);
+      animation.effect?.updateTiming({ delay });
+      animation.play();
+      // afterwards the element is left exactly as the stylesheet draws it
+      animation.finished.then(() => animation.cancel()).catch(() => {});
     };
 
     const observer = new IntersectionObserver(
@@ -45,6 +51,16 @@ export default function ScrollReveal() {
       document.querySelectorAll(SELECTOR).forEach((el) => {
         if (seen.has(el)) return;
         seen.add(el);
+        if (el.getBoundingClientRect().top < window.innerHeight) return;
+        const animation = el.animate(
+          [
+            { opacity: 0, translate: "0 30px" },
+            { opacity: 1, translate: "0 0" },
+          ],
+          { duration: 750, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)", fill: "both" },
+        );
+        animation.pause();
+        waiting.set(el, animation);
         observer.observe(el);
       });
     };
@@ -63,7 +79,8 @@ export default function ScrollReveal() {
       mutations.disconnect();
       clearTimeout(batchTimer);
       clearTimeout(scanTimer);
-      root.removeAttribute("data-motion");
+      waiting.forEach((animation) => animation.cancel());
+      waiting.clear();
     };
   }, []);
 

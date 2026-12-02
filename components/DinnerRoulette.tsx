@@ -19,9 +19,9 @@ function Mixer() {
     <svg className={styles.mixer} viewBox="0 24 260 238" aria-hidden="true">
       <defs>
         <linearGradient id="mixer-body" x1="0" x2="1">
-          <stop offset="0" stopColor="#d9c6f1" />
-          <stop offset="0.55" stopColor="#a888d3" />
-          <stop offset="1" stopColor="#bfa3e4" />
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.55" stopColor="#e7e2ec" />
+          <stop offset="1" stopColor="#faf8fc" />
         </linearGradient>
         <linearGradient id="mixer-glass" x1="0" x2="1">
           <stop offset="0" stopColor="#fff" stopOpacity="0.55" />
@@ -47,16 +47,6 @@ function Mixer() {
       <path className={styles.line} fill="url(#mixer-body)" d="M 30 242 C 28 230 38 224 54 224 L 218 224 C 232 224 240 232 238 242 Z" />
       <path className={styles.line} fill="url(#mixer-body)" d="M 40 226 C 36 160 50 116 74 90 L 112 90 C 102 126 100 184 116 226 Z" />
       <path className={styles.shine} d="M 52 208 C 49 166 57 134 72 110" />
-
-      {/* the label, like on the jars */}
-      <rect x="55" y="152" width="40" height="46" rx="3" fill="#fbf6ea" stroke="#e3d6bb" strokeWidth="0.6" />
-      <path d="M62 160 H88 M62 190 H88" stroke="#b9a37a" strokeWidth="0.5" />
-      <text className={styles.label} x="75" y="173" textAnchor="middle">
-        SWEET
-      </text>
-      <text className={styles.label} x="75" y="183" textAnchor="middle">
-        SALTY
-      </text>
 
       {/* inside the glass bowl: batter and whisk */}
       <ellipse cx="170" cy="154" rx="71" ry="12" fill="#eef4f4" opacity="0.8" />
@@ -86,7 +76,7 @@ function Mixer() {
         <path className={styles.line} fill="url(#mixer-body)" d="M 54 64 C 54 40 82 30 132 30 L 200 30 C 226 30 236 48 236 68 C 236 93 222 104 200 104 L 86 104 C 64 104 54 88 54 64 Z" />
         <path className={styles.shine} d="M 74 46 C 106 37 164 37 206 41" />
         <path d="M 60 88 C 100 94 180 94 232 84" stroke="url(#mixer-wood)" strokeWidth="5" fill="none" />
-        <rect className={styles.line} x="150" y="103" width="40" height="11" rx="4" fill="#8a69bd" />
+        <rect className={styles.line} x="150" y="103" width="40" height="11" rx="4" fill="#d6d0de" />
       </g>
 
       {/* drops that jump out of the bowl while it mixes */}
@@ -136,7 +126,7 @@ export default function DinnerRoulette({ lang, recipes }: { lang: Locale; recipe
         setTick((n) => n + 1);
         setSpinning(false);
         setLanded(true);
-        fireConfetti(2600);
+        fireConfetti(1800, 35);
         return;
       }
       let pickOne = pool[Math.floor(Math.random() * pool.length)];
@@ -185,12 +175,15 @@ export default function DinnerRoulette({ lang, recipes }: { lang: Locale; recipe
         <Mixer />
         {/* the real button, lying on the head of the mixer */}
         <button type="button" className={styles.power} onClick={spin} disabled={spinning || pool.length === 0} aria-label={landed ? t.again : t.spin}>
-          {t.button}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+            <path d="M12 3v8" />
+            <path d="M6.6 6.8a8 8 0 1 0 10.8 0" />
+          </svg>
         </button>
         </div>
       </div>
 
-      {/* the answer box keeps one size: a place for the photo, and a row for the name with the arrow beside it */}
+      {/* the answer keeps one size: a round place for the photo, and a row for the name with the arrow beside it */}
       <div className={styles.card} aria-live="polite">
         <span className={styles.dish}>
           {landed && shown ? (

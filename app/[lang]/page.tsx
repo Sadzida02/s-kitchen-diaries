@@ -103,7 +103,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
       <section className={styles.quoteBand}>
         <div className={`container ${styles.quoteInner}`}>
-          <p className={styles.motto}>{t.home.quote.motto}</p>
+          <p className={`kicker ${styles.motto}`}>{t.home.quote.motto}</p>
           <TypedQuote className={styles.quote} text={t.home.quote.text} />
         </div>
       </section>
@@ -131,24 +131,23 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         </div>
       </section>
 
-      <section id="roulette" className="section">
-        <div className="container">
-          <DinnerRoulette
-            lang={lang}
-            recipes={everything.map((recipe) => ({ slug: recipe.slug, title: recipe.title, image: recipe.image, category: recipe.category }))}
-          />
-        </div>
-      </section>
-
       <section id="shared-meals" className={`section ${styles.factsBand}`}>
         <div className="container">
           <SharedMeals lang={lang} />
         </div>
       </section>
 
-      <section id="spices" className={`section ${styles.spiceBand}`}>
+      {/* the kitchen: the mixer, then the spice shelf under it, on one tiled wall */}
+      <section id="kitchen" className={`section ${styles.spiceBand}`}>
         <div className="container">
-          <div className="section-head">
+          <div id="roulette" className={styles.mixerSpot}>
+            <DinnerRoulette
+              lang={lang}
+              recipes={everything.map((recipe) => ({ slug: recipe.slug, title: recipe.title, image: recipe.image, category: recipe.category }))}
+            />
+          </div>
+          {/* the footer link "Favourite spices" lands here */}
+          <div id="spices" className={`section-head ${styles.spiceHead}`}>
             <p className="kicker">{t.spices.kicker}</p>
             <h2>{t.spices.title}</h2>
           </div>

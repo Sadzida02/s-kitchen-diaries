@@ -75,7 +75,7 @@
 .jar:focus-visible {
   outline: 3px solid var(--purple);
   outline-offset: 4px;
-  border-radius: 18px;
+  border-radius: var(--radius-small);
 }
 
 .on .jar {
@@ -234,9 +234,9 @@
   margin: 34px auto 0;
   padding: 22px 30px;
   border: 2px solid var(--gold-light);
-  border-radius: 28px;
+  border-radius: var(--radius-box);
   background: #fffaf0;
-  box-shadow: 0 10px 24px rgba(61, 44, 30, 0.12);
+  box-shadow: var(--shadow-soft);
   text-align: center;
 }
 
@@ -305,7 +305,7 @@
     bottom: 14px;
     z-index: 8;
     min-height: 150px;
-    box-shadow: 0 12px 30px rgba(61, 44, 30, 0.28);
+    box-shadow: var(--shadow-strong);
   }
 }
 
@@ -313,7 +313,7 @@
   .note {
     min-height: 0;
     padding: 14px 18px;
-    border-radius: 22px;
+    border-radius: var(--radius-box);
   }
 
   .noteBody {
